@@ -54,8 +54,8 @@ GtkTextView variant: bash highlighting, PDF export and spellcheck
 working.
 
 The gtksourceview/ folder in this repository contains the
-original gtksourceview-2.10.5 source tarball and the two patches
-used to build it on EasyOS, with build instructions in
-gtksourceview/README.txt. A ready-patched gtksourceview source
-tree will be added later; until then, apply the patches as
-described there before building NoteCase with GTKSOURCEVIEW=1.
+ready-patched gtksourceview-2.10.5 source
+(gtksourceview-2.10.5-patched.tar.gz), the original tarball and
+the two patches, with build instructions in
+gtksourceview/README.txt. Build and install gtksourceview
+first, then NoteCase with GTKSOURCEVIEW=1.
