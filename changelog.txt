@@ -57,7 +57,7 @@ New features compared with the original 1.9.8
   the language can be chosen in the View menu, and code nodes
   (bash/C/Python and other source-language nodes) are not
   spellchecked.
-- Script, C and Python import detection by file extension and
+- Bash-script, C and Python import detection by file extension and
   shebang line, including extensionless scripts; the imported
   file becomes a node titled with the file name and marked with
   its source language.
@@ -124,8 +124,14 @@ Bug fixes compared with the original 1.9.8
 Known limitation: GtkSourceView library on EasyOS
 -------------------------------------------------
 The gtksourceview in the EasyOS devx is linked against
-libxml2.so.16, while the main system only has libxml2.so.2, so
+libxml2.so.16, while the main system only has libxml2.so.14, so
 that library does not link or run on the main side as-is.
+Otherwise you get compile time error:
+"===> Linking bin/notecase
+/usr/bin/ld: warning: libxml2.so.16, needed by /usr/lib/gcc/x86_64-linux-gnu/14/../../../../lib/libgtksourceview-2.0.so, not found (try using -rpath or -rpath-link)"
+ls # ls libxml2*
+libxml2.so libxml2.so.2 libxml2.so.2.9.14
+
 GtkSourceView 2.10.5 must first be rebuilt from patched source
 against the system libxml2 and installed, and only then can
 NoteCase be built with GTKSOURCEVIEW=1. The patched
