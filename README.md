@@ -59,3 +59,11 @@ ready-patched gtksourceview-2.10.5 source
 the two patches, with build instructions in
 gtksourceview/README.txt. Build and install gtksourceview
 first, then NoteCase with GTKSOURCEVIEW=1.
+
+## GtkSourceView .pet package
+
+A clean EasyOS 7.6 devx does not include gtksourceview. Download and install the ready-made package first, then build NoteCase:
+
+- [gtk-sourceview-2.10.5.pet](https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/gtk-sourceview-2.10.5.pet) — patched GtkSourceView 2.10.5 built against libxml2.so.2, with headers and pkg-config file. Release notes: https://github.com/pemasu/notecase-easyos-gtksourceview/releases/tag/gtksourceview-2.10.5-pet
+
+After installing the .pet, run `ldconfig`, check `pkg-config --modversion gtksourceview-2.0` prints `2.10.5`, then `make clean && make GTKSOURCEVIEW=1 -j$(nproc)`.
