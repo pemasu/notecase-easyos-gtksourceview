@@ -1,0 +1,90 @@
+////////////////////////////////////////////////////////////////////////////
+// NoteCase notes manager project <http://notecase.sf.net>
+//
+// This code is licensed under BSD license.See "license.txt" for more details.
+//
+// File: GTK+ TextView wrapper class
+////////////////////////////////////////////////////////////////////////////
+
+#ifndef TEXTVIEW_H__
+#define TEXTVIEW_H__
+
+#if _MSC_VER > 1000
+#pragma once
+#endif // _MSC_VER > 1000
+
+#include <gtk/gtk.h>
+#include <string>
+#include "config.h"
+ 
+class TextView
+{
+public:
+	TextView();
+	virtual ~TextView();
+	void Create();
+
+	void Clear();
+	void SetEditable(bool bEditable);
+	bool IsEditable();
+
+	void DeleteText(int nOffset, int nLength);
+
+	std::string GetText();
+	std::string GetSelectedText();
+
+	void SetText(const gchar *szText);
+	void InsertText(int nOffset, const gchar *szText);
+	void ReplaceText(int nStart, int nEnd, const char *szNewTxt);
+
+	//set GtkSourceView language for this node ("" = none).
+	//No-op in the GtkTextView build, where SyntaxHighlight does Bash/C.
+	//Stored names "bash"/"shell" map to the gtksourceview id "sh".
+	void SetSourceLanguage(const gchar *szSourceLanguage);
+
+
+	int  GetSelectionEnd();
+	void GetSelectionBounds(int& cursor, int& selection);
+	void RestoreSelectionBounds(unsigned int cursor, unsigned int selection);
+	void SelectRange(int nStart, int nEnd);
+	void EnsureVisible(int nOffset);
+	int  GetScrollPos();
+	void RestoreScrollPos(unsigned int nPos);
+
+	void SetTextUnderlined(int nStart, int nEnd);
+	void RemoveTextStyles(int nStart, int nEnd);
+
+	void SetTabWidth(int nWidth);	//width in pixels
+	int	 CalcTabWidthInPixels(int nNumChars);
+
+	bool IsWrapped();
+
+	//display-only picture scaling: original pixbuf is never altered
+	int  GetAvailableTextWidth();
+	int  GetDisplayPictureWidth(GdkPixbuf *pixbuf);
+	void InsertPixbuf(GtkTextIter *iter, GdkPixbuf *pixbuf);
+	bool GetModified();
+	void SetModified(bool bModified);
+
+	void ClipboardCut();
+	void ClipboardCopy();
+	void ClipboardPaste();
+	void DeleteSelection();
+
+	void SetFocus();
+
+public:
+	GtkWidget *m_pWidget;
+};
+
+//Remove only NoteCase's own formatting/link tags (names "nc-*") in
+//the range. Never gtk_text_buffer_remove_all_tags(): that also strips
+//the GtkSourceView syntax tags (paste lost its colours that way) and
+//the spellcheck/syntax marks, which manage themselves.
+void nc_remove_format_tags(GtkTextBuffer *buffer, GtkTextIter *start, GtkTextIter *end);
+//Get a named tag, creating it with the given properties if missing.
+//Reusing named tags also stops the tag table growing on every refresh.
+GtkTextTag *nc_get_or_create_tag(GtkTextBuffer *buffer, const char *szName,
+                                 const char *szProp, ...);
+
+#endif // TEXTVIEW_H__
