@@ -76,3 +76,12 @@ Install in this order:
 2. [notecase-easyos-2.0.pet](https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/notecase-easyos-2.0.pet)
 
 The NoteCase package contains the stripped GtkSourceView-enabled binary and replaces `/usr/bin/notecase`. It also installs `/usr/bin/notecase-html-to-pdf.sh` for PDF export.
+
+## License
+
+NoteCase is licensed under the BSD-3-Clause license, see the LICENSE
+file in this repository (original copyright Miroslav Rajcic).
+
+The bundled GtkSourceView 2.10.5 in the `gtksourceview/` folder is
+licensed under the GNU Lesser General Public License (LGPL), see the
+COPYING files in that folder.
