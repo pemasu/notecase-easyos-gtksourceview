@@ -15,20 +15,36 @@ against libxml2.so.2, so they work on the main side.
 1. Easiest way: install the ready-made .pet packages
 -----------------------------------------------------
 
-Install the precompiled, patched gtksourceview first, then the
-precompiled and stripped NoteCase binary. The NoteCase .pet also
-contains the notecase-html-to-pdf.sh script used for PDF export,
-and it installs over the existing /usr/bin/notecase.
+Install the precompiled and stripped NoteCase binary. The
+NoteCase .pet also contains the notecase-html-to-pdf.sh script
+used for PDF export, and it installs over the existing
+/usr/bin/notecase.
 
-  https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/gtk-sourceview-2.10.5.pet
   https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/notecase-easyos-2.0.pet
 
-Install both .pet packages on the main side, in that order, then
-run:
+Install the .pet package on the main side and start NoteCase as
+usual. In many EasyOS installs that is all that is needed: the
+binary has been tested running without a separate gtksourceview
+installation.
+
+If NoteCase does not start, run it in a terminal:
+
+  notecase
+
+If the terminal reports:
+
+  error while loading shared libraries: libgtksourceview-2.0.so.0: cannot open shared object file
+
+then install the precompiled, patched gtksourceview .pet as
+well:
+
+  https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/gtk-sourceview-2.10.5.pet
+
+After installing it, run:
 
   ldconfig
 
-That is all. Start NoteCase as usual.
+Then start NoteCase again.
 
 
 2. Easy way: gtksourceview .pet + compile NoteCase yourself

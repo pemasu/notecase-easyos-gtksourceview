@@ -72,12 +72,15 @@ After installing the .pet, run `ldconfig`, check `pkg-config --modversion gtksou
 
 ## Ready-made .pet packages
 
-Install in this order:
+Easiest way: install the NoteCase package:
 
-1. [gtk-sourceview-2.10.5.pet](https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/gtk-sourceview-2.10.5.pet)
-2. [notecase-easyos-2.0.pet](https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/notecase-easyos-2.0.pet)
+- [notecase-easyos-2.0.pet](https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/notecase-easyos-2.0.pet)
 
-The NoteCase package contains the stripped GtkSourceView-enabled binary and replaces `/usr/bin/notecase`. It also installs `/usr/bin/notecase-html-to-pdf.sh` for PDF export.
+The NoteCase package contains the stripped GtkSourceView-enabled binary and replaces `/usr/bin/notecase`. It also installs `/usr/bin/notecase-html-to-pdf.sh` for PDF export. In many EasyOS installs that is all that is needed: the binary has been tested running without a separate gtksourceview installation.
+
+If NoteCase does not start, run `notecase` in a terminal. If it reports `error while loading shared libraries: libgtksourceview-2.0.so.0: cannot open shared object file`, install the gtksourceview package as well and run `ldconfig`:
+
+- [gtk-sourceview-2.10.5.pet](https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/gtk-sourceview-2.10.5.pet)
 
 ## License
 
