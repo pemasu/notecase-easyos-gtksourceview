@@ -1,0 +1,147 @@
+NoteCase 2.0-easyos with GtkSourceView - install and compile guide
+==================================================================
+
+Quick guide for EasyOS. There are three ways to get the
+GtkSourceView-enabled NoteCase, plus the plain GtkTextView variant
+at the end. Pick one.
+
+Note: a clean EasyOS 7.6 devx does not include gtksourceview, and
+the gtksourceview that was in earlier devx versions is linked
+against libxml2.so.16, while the main system only has
+libxml2.so.2. The packages and the patched source below are built
+against libxml2.so.2, so they work on the main side.
+
+
+1. Easiest way: install the ready-made .pet packages
+-----------------------------------------------------
+
+Install the precompiled, patched gtksourceview first, then the
+precompiled and stripped NoteCase binary. The NoteCase .pet also
+contains the notecase-html-to-pdf.sh script used for PDF export,
+and it installs over the existing /usr/bin/notecase.
+
+  https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/gtk-sourceview-2.10.5.pet
+  https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/notecase-easyos-2.0.pet
+
+Install both .pet packages on the main side, in that order, then
+run:
+
+  ldconfig
+
+That is all. Start NoteCase as usual.
+
+
+2. Easy way: gtksourceview .pet + compile NoteCase yourself
+------------------------------------------------------------
+
+Install the precompiled and patched gtksourceview .pet. It
+contains the library, the headers and the pkg-config file, so it
+can be used both for running and for compiling. Install it on
+the main side; the devx side sees it through the overlay. If
+pkg-config does not find it in devx, install the .pet inside
+devx as well.
+
+  https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/gtk-sourceview-2.10.5.pet
+
+After installing, run and check:
+
+  ldconfig
+  pkg-config --modversion gtksourceview-2.0
+
+The check must print: 2.10.5
+
+Then compile NoteCase. In a terminal, in the root directory of
+the NoteCase source (devx side, where the headers are):
+
+  make clean
+  make GTKSOURCEVIEW=1 -j$(nproc)
+
+Check that the binary really was compiled with GtkSourceView
+(optional):
+
+  cat bin/.editor-mode
+
+It must say: gtksourceview
+
+Strip the binary (optional):
+
+  strip --strip-all bin/notecase
+
+Click the binary (bin/notecase) and test it. If you want to
+install it, copy it over the existing notecase binary and copy
+the PDF export script next to it:
+
+  cp bin/notecase /usr/bin/
+  cp tools/notecase-html-to-pdf.sh /usr/bin/
+  chmod +x /usr/bin/notecase-html-to-pdf.sh
+
+
+3. More distro-compliant way: compile gtksourceview from source
+----------------------------------------------------------------
+
+Compile the patched gtksourceview first. Change to the
+gtksourceview folder of this repository, extract the patched
+source and change into the extracted directory:
+
+  cd gtksourceview
+  tar xzf gtksourceview-2.10.5-patched.tar.gz
+  cd gtksourceview-2.10.5
+
+In the terminal:
+
+  ./configure --prefix=/usr
+  make CFLAGS="-Wno-error=incompatible-pointer-types -Wno-error=implicit-function-declaration" -j$(nproc)
+  make install
+  ldconfig
+
+The CFLAGS are needed: without them GCC 14 stops the compile
+with an incompatible-pointer-types error.
+
+Check:
+
+  pkg-config --modversion gtksourceview-2.0
+
+It must print: 2.10.5
+
+Then compile NoteCase as in way 2. In the root directory of the
+NoteCase source:
+
+  make clean
+  make GTKSOURCEVIEW=1 -j$(nproc)
+  cat bin/.editor-mode        # must say: gtksourceview
+  strip --strip-all bin/notecase   # optional
+
+Click the binary (bin/notecase) and test it. To install:
+
+  cp bin/notecase /usr/bin/
+  cp tools/notecase-html-to-pdf.sh /usr/bin/
+  chmod +x /usr/bin/notecase-html-to-pdf.sh
+
+
+4. GtkTextView variant (no gtksourceview needed)
+-------------------------------------------------
+
+The plain GtkTextView variant has light Bash/C highlighting and
+needs no gtksourceview installation at all. In the root
+directory of the NoteCase source:
+
+  make clean
+  make GTKSOURCEVIEW=0 -j$(nproc)
+  cat bin/.editor-mode        # must say: gtktextview
+  strip --strip-all bin/notecase   # optional
+
+Click the binary (bin/notecase) and test it. To install:
+
+  cp bin/notecase /usr/bin/
+  cp tools/notecase-html-to-pdf.sh /usr/bin/
+  chmod +x /usr/bin/notecase-html-to-pdf.sh
+
+
+Switching variants
+------------------
+
+Always run "make clean" before switching between
+GTKSOURCEVIEW=1 and GTKSOURCEVIEW=0. The object files do not
+track the flag, so without a clean build the result can look
+current but be a mix of both variants. Plain "make" without the
+flag auto-detects gtksourceview-2.0 via pkg-config.

@@ -7,6 +7,8 @@ GtkTextView-only tree stays untouched. Based on the original
 NoteCase 1.9.8 by Miroslav Rajcic (BSD-3-Clause) with Barry
 Kauler's EasyOS/OpenEmbedded patches.
 
+Quick install and compile guide: [install-compile-guide.txt](install-compile-guide.txt)
+
 New features and fixed bugs compared with the original 1.9.8
 (Markdown/OPML import+export, enchant spellcheck, Open in Geany,
 background PDF export, word count crash fix, attachment fixes
