@@ -67,3 +67,12 @@ A clean EasyOS 7.6 devx does not include gtksourceview. Download and install the
 - [gtk-sourceview-2.10.5.pet](https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/gtk-sourceview-2.10.5.pet) — patched GtkSourceView 2.10.5 built against libxml2.so.2, with headers and pkg-config file. Release notes: https://github.com/pemasu/notecase-easyos-gtksourceview/releases/tag/gtksourceview-2.10.5-pet
 
 After installing the .pet, run `ldconfig`, check `pkg-config --modversion gtksourceview-2.0` prints `2.10.5`, then `make clean && make GTKSOURCEVIEW=1 -j$(nproc)`.
+
+## Ready-made .pet packages
+
+Install in this order:
+
+1. [gtk-sourceview-2.10.5.pet](https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/gtk-sourceview-2.10.5.pet)
+2. [notecase-easyos-2.0.pet](https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/notecase-easyos-2.0.pet)
+
+The NoteCase package contains the stripped GtkSourceView-enabled binary and replaces `/usr/bin/notecase`. It also installs `/usr/bin/notecase-html-to-pdf.sh` for PDF export.
