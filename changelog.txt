@@ -233,3 +233,15 @@ Tested on EasyOS later the same day, see the entry above.
 The GtkSourceView library itself must be
 built against the system libxml2 (a library needing libxml2.so.16
 will not link/run where only libxml2.so.2 exists).
+
+2026-12-27
+----------
+- Scrollbar thumb and menu selection bar fix. NoteCase's bundled
+  static zlib 1.2.3 exported inflate/deflate symbols that
+  interposed on GTK/libpng's system zlib, so theme PNG assets
+  failed to load ("bad parameters to zlib") and the scrollbar
+  thumb was invisible with the flat-grey-rounded3 theme. The
+  Makefile now keeps the bundled zlib private with
+  -Wl,--exclude-libs,libz.a. No theme or menu colour changes.
+  Root cause found by lovable.dev; verified on EasyOS: both the
+  vertical scrollbar thumb and the menu selection bar show.
