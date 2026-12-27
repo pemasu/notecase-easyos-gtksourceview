@@ -268,6 +268,13 @@ GUIPATH=./src
 
 LIBS=gtk+-2.0 glib-2.0 gthread-2.0 x11
 
+# Keep the bundled zlib 1.2.3 private to NoteCase. Otherwise its exported
+# inflate/deflate symbols interpose on GTK/libpng's system zlib, breaking
+# PNG theme assets (including the scrollbar thumb). No theme overrides.
+ifeq ($(PLATFORM),"Linux")
+ LDFLAGS += -Wl,--exclude-libs,libz.a
+endif
+
 #optional GtkSourceView editor (full syntax highlighting, line numbers).
 #Auto-detected; GTKSOURCEVIEW=1 forces it (error if missing/too old,
 #checked numerically by pkg-config, never by string comparison),
