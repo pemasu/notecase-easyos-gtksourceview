@@ -74,7 +74,7 @@ After installing the .pet, run `ldconfig`, check `pkg-config --modversion gtksou
 
 Easiest way: install the NoteCase package:
 
-- [notecase-easyos-2.0.pet](https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/notecase-easyos-2.0.pet)
+- [notecase-2.0-easyos.pet](https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/notecase-2.0-easyos.pet)
 
 The NoteCase package contains the stripped GtkSourceView-enabled binary and replaces `/usr/bin/notecase`. It also installs `/usr/bin/notecase-html-to-pdf.sh` for PDF export. In many EasyOS installs that is all that is needed: the binary has been tested running without a separate gtksourceview installation.
 
