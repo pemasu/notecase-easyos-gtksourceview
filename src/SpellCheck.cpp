@@ -170,7 +170,9 @@ static void ClearMarks()
 	GtkTextBuffer *buffer = gtk_text_view_get_buffer(GTK_TEXT_VIEW(g_pTextView));
 	GtkTextIter start, end;
 	gtk_text_buffer_get_bounds(buffer, &start, &end);
-	gtk_text_buffer_remove_tag_by_name(buffer, "spellcheck-error", &start, &end);
+	GtkTextTag *tag = gtk_text_tag_table_lookup(gtk_text_buffer_get_tag_table(buffer), "spellcheck-error");
+	if(tag)
+		gtk_text_buffer_remove_tag(buffer, tag, &start, &end);
 }
 
 static gboolean RecheckIdle(gpointer)

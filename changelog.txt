@@ -1,7 +1,7 @@
-NoteCase 2.0-easyos with GtkSourceView - changelog
+NoteCase 2.1-easyos with GtkSourceView - changelog
 ==================================================
 
-This tree is the GtkSourceView variant of NoteCase 2.0-easyos,
+This tree is the GtkSourceView variant of NoteCase 2.1-easyos,
 kept in its own repository (notecase-easyos-gtksourceview) so the
 tested GtkTextView-only tree stays untouched. It is based on the
 original NoteCase 1.9.8 by Miroslav Rajcic (BSD-3-Clause) with
@@ -24,7 +24,7 @@ Editor choice at build time
   line-number state persisted in the INI file
   (Display/LineNumbers).
 - GtkTextView build: the light built-in Bash/C syntax
-  highlighting of 2.0-easyos is retained, with the
+  highlighting of 2.1-easyos is retained, with the
   None / Bash / C / Python source-language list.
 - The build prints "Editor: gtksourceview" or
   "Editor: gtktextview" and writes bin/.editor-mode, so the
@@ -202,7 +202,7 @@ Pup-SysInfo retest happen on EasyOS.
 
 26.12.2026 GtkSourceView experiment (separate tree, untested on EasyOS)
 ----------------------------------------------------------------------
-Built on the tested GtkTextView 2.0-easyos tree (GitHub head
+Built on the tested GtkTextView 2.1-easyos tree (GitHub head
 3b43452c), bringing back the original 1.9.8 GtkSourceView route as a
 build-time choice: make auto-detects gtksourceview-2.0 via
 pkg-config, "make GTKSOURCEVIEW=1" forces it, "make GTKSOURCEVIEW=0"
@@ -216,7 +216,7 @@ longer runs du at Makefile parse time.
 GtkSourceView build: full Source Language list in Node Properties
 (stored "bash"/"shell" shows as "sh" and is kept until changed),
 component syntax highlighting, View > Line numbers persisted in
-Display/LineNumbers. All 2.0-easyos features stay in both builds:
+Display/LineNumbers. All 2.1-easyos features stay in both builds:
 Markdown/OPML import+export, image scaling, wrap on by default,
 enchant spellcheck (Auto = system language, code nodes skipped),
 script/C/Python import detection, Open in Geany, attachment
@@ -245,3 +245,14 @@ will not link/run where only libxml2.so.2 exists).
   -Wl,--exclude-libs,libz.a. No theme or menu colour changes.
   Root cause found by lovable.dev; verified on EasyOS: both the
   vertical scrollbar thumb and the menu selection bar show.
+
+2026-12-28
+----------
+- On Linux NoteCase now links the system zlib (-lz) instead of the
+  bundled zlib 1.2.3. Fixes "bad parameters to zlib" for theme PNG
+  images reported by BarryK. The fix no longer depends on LDFLAGS,
+  and the program is relinked when the Makefile changes. Building
+  needs the zlib development files (zlib1g-dev).
+- No more "Widget not found: margin1/margin2" warnings when the
+  grey text view option is off.
+- Startup line is now "system-zlib build 2026-12-28a".

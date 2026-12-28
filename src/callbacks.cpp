@@ -3247,7 +3247,7 @@ void textview_size_allocate(GtkWidget *widget, GtkAllocation *allocation, gpoint
 	//cannot retrigger itself.
 	{
 		static int nLastHScrollVisible = -1;
-		GtkWidget *margin2 = lookup_widget(window1, "margin2");
+		GtkWidget *margin2 = (GtkWidget *)g_object_get_data(G_OBJECT(window1), "margin2");
 		GtkWidget *scrolledwindow2 = lookup_widget(window1, "scrolledwindow2");
 		if(margin2 && scrolledwindow2){
 			GtkWidget *horzscrollbar = gtk_scrolled_window_get_hscrollbar(GTK_SCROLLED_WINDOW(scrolledwindow2));
@@ -7042,10 +7042,10 @@ gboolean textview_expose_event_cb (GtkWidget *widget, GdkEventExpose *event, gpo
 	int nGreyState = (nIdx < 0) ? 1 : 0;
 	if(nGreyState != nLastGreyState){
 		nLastGreyState = nGreyState;
-		GtkWidget *margin1   = lookup_widget(window1, "margin1");
+		GtkWidget *margin1   = (GtkWidget *)g_object_get_data(G_OBJECT(window1), "margin1");
 		if(margin1)
 			gtk_widget_queue_draw(margin1);
-		GtkWidget *margin2   = lookup_widget(window1, "margin2");
+		GtkWidget *margin2   = (GtkWidget *)g_object_get_data(G_OBJECT(window1), "margin2");
 		if(margin2)
 			gtk_widget_queue_draw(margin2);
 	}

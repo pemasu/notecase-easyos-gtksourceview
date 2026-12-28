@@ -11,7 +11,7 @@ URL:            http://notecase.sourceforge.net/
 Source:         notecase-1.9.8_src.tar.gz
 Icon:           notecase.xpm
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
-BuildRequires:  gtk2-devel >= 2.4 desktop-file-utils gettext gnome-vfs2-devel
+BuildRequires:  gtk2-devel >= 2.4 desktop-file-utils gettext gnome-vfs2-devel zlib-devel
 Requires:       gtk2 gettext
 Requires(post): desktop-file-utils shared-mime-info
 Requires(postun): desktop-file-utils shared-mime-info

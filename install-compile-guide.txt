@@ -1,4 +1,4 @@
-NoteCase 2.0-easyos with GtkSourceView - install and compile guide
+NoteCase 2.1-easyos with GtkSourceView - install and compile guide
 ==================================================================
 
 Quick guide for EasyOS. There are three ways to get the
@@ -20,7 +20,7 @@ NoteCase .pet also contains the notecase-html-to-pdf.sh script
 used for PDF export, and it installs over the existing
 /usr/bin/notecase.
 
-  https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/notecase-2.0-easyos.pet
+  https://github.com/pemasu/notecase-easyos-gtksourceview/raw/main/releases/notecase-2.1-easyos.pet
 
 Install the .pet package on the main side and start NoteCase as
 usual. In many EasyOS installs that is all that is needed: the

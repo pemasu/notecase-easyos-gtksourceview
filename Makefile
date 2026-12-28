@@ -7,7 +7,7 @@
 # This makefile was tested on Linux (gcc/g++), Windows (Mingw/Msys), OSX, OpenSolaris and FreeBSD
 # Use "gmake" to compile on OSX and FreeBSD
 #
-VERSION=2.0-easyos
+VERSION=2.1-easyos
 
 # define install target dirs
 prefix=/usr
@@ -231,6 +231,20 @@ endif
 #
 all: $(BIN)/notecase$(EXE)
 
+# On Linux use the system zlib. The bundled zlib 1.2.3 must not be linked
+# in: its inflate/deflate functions mix with the newer zlib that libpng
+# uses and break PNG theme images ("bad parameters to zlib").
+# ZLIB_LIBS is separate from LDFLAGS so overriding LDFLAGS cannot undo this.
+# Other platforms keep the bundled copy.
+ifeq ($(PLATFORM),"Linux")
+ ZLIB_OBJ=
+ ZLIB_LIBS=-lz
+ FLAGS += -DUSE_SYSTEM_ZLIB
+else
+ ZLIB_OBJ=$(OBJ)/libz.a
+ ZLIB_LIBS=
+endif
+
 #
 # list of all objects to build (notecase dependencies)
 # WARNING: link can fail on Mingw if you put libz.a before IOLayerZlib.o (who dependes on libz.a)
@@ -250,7 +264,7 @@ OBJS= $(OBJ)/main.o $(OBJ)/support.o $(OBJ)/callbacks.o $(OBJ)/interface.o $(OBJ
  $(OBJ)/IOLayerRedirect.o $(OBJ)/FileExportDlg.o $(OBJ)/FormatIOTxt.o $(OBJ)/FormatIOMarkdown.o $(OBJ)/FormatIOOpml.o $(OBJ)/FindReplaceDlg.o \
  $(OBJ)/FindReplaceInfo.o $(OBJ)/LinkInfo.o $(OBJ)/LinkPropertiesDlg.o $(OBJ)/ExecuteFile.o \
  $(OBJ)/FileSaveAsDlg.o $(OBJ)/CircularBuffer.o $(OBJ)/FormatIOMMLX.o \
- $(OBJ)/libz.a \
+ $(ZLIB_OBJ) \
  $(OBJ)/ProgressDlg.o $(OBJ)/DocActionPix.o $(OBJ)/DocActionFinish.o $(OBJ)/DocActionFmt.o $(OBJ)/FmtInfo.o \
  $(OBJ)/FileAttachmentDlg.o $(OBJ)/DocActionAtt.o $(OBJ)/PixPropertiesDlg.o $(OBJ)/DocActionFinishDel.o \
  $(OBJ)/ShortcutsList.o $(OBJ)/ShortcutsListDlg.o $(OBJ)/DateTimeDlg.o $(OBJ)/AboutDlg.o $(OBJ)/EditDlg.o \
@@ -267,13 +281,6 @@ GUIPATH=./src
 
 
 LIBS=gtk+-2.0 glib-2.0 gthread-2.0 x11
-
-# Keep the bundled zlib 1.2.3 private to NoteCase. Otherwise its exported
-# inflate/deflate symbols interpose on GTK/libpng's system zlib, breaking
-# PNG theme assets (including the scrollbar thumb). No theme overrides.
-ifeq ($(PLATFORM),"Linux")
- LDFLAGS += -Wl,--exclude-libs,libz.a
-endif
 
 #optional GtkSourceView editor (full syntax highlighting, line numbers).
 #Auto-detected; GTKSOURCEVIEW=1 forces it (error if missing/too old,
@@ -320,11 +327,11 @@ GTKLIBS=`pkg-config --libs $(LIBS)`
 # link program binary
 #
 ifdef WINDIR
-$(BIN)/notecase$(EXE): $(OBJS)
-	$(LD) $(OBJS) -o $(BIN)/notecase$(EXE) $(FLAGS) $(LDFLAGS) $(GTKLIBS)
+$(BIN)/notecase$(EXE): $(OBJS) Makefile
+	$(LD) $(OBJS) -o $(BIN)/notecase$(EXE) $(FLAGS) $(LDFLAGS) $(GTKLIBS) $(ZLIB_LIBS)
 else
-$(BIN)/notecase$(EXE): $(OBJS)
-	$(LD) $(OBJS) -o $(BIN)/notecase$(EXE) $(FLAGS) $(LDFLAGS) $(GTKLIBS) > /dev/null
+$(BIN)/notecase$(EXE): $(OBJS) Makefile
+	$(LD) $(OBJS) -o $(BIN)/notecase$(EXE) $(FLAGS) $(LDFLAGS) $(GTKLIBS) $(ZLIB_LIBS) > /dev/null
 	@echo $(EDITOR_MODE) > $(BIN)/.editor-mode
 endif	
 
@@ -851,7 +858,7 @@ touch:
 #
 clean:
 	@echo cleaning up
-	$(Q)cd ./src/lib/zlib/; $(MAKE) clean;
+	$(Q)if [ -d ./src/lib/zlib ]; then cd ./src/lib/zlib/ && $(MAKE) clean; fi
 	$(Q)rm -f $(OBJ)/*.o $(OBJ)/*.d $(OBJ)/*.a $(BIN)/core.* $(BIN)/notecase$(EXE) ./gmon.out
 	$(Q)rm -rf ./notecase
 

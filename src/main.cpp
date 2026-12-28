@@ -530,7 +530,7 @@ int main (int argc, char *argv[])
 	gdk_threads_enter();
 
 	gtk_init (&argc, &argv);
-	fprintf(stderr, "NoteCase: save-safety build 2026-12-17e\n");
+	fprintf(stderr, "NoteCase: system-zlib build 2026-12-28a\n");
 
 	bool bAllowSingleInst = false;
 	g_objIni.GetValue("Startup", "AllowSingleInstance", bAllowSingleInst);

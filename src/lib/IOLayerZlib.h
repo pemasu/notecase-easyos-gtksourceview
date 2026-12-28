@@ -18,7 +18,11 @@
 #endif // _MSC_VER > 1000
 
 #include "IOLayerBase.h"
-#include "zlib/zlib.h"
+#ifdef USE_SYSTEM_ZLIB
+ #include <zlib.h>
+#else
+ #include "zlib/zlib.h"
+#endif
 
 class IOLayerZlib : public IOLayerBase
 {

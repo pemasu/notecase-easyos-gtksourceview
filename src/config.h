@@ -10,7 +10,7 @@
 #define CONFIG_H__
 
 #define APP_NAME_STR "NoteCase"
-#define APP_VER_STR "2.0-easyos"
+#define APP_VER_STR "2.1-easyos"
 
 #define PACKAGE "notecase"	//NLS package definition
 #define UNDO_LIST_SIZE 10
