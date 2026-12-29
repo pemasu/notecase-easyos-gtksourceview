@@ -37,6 +37,27 @@
 static void on_format_combo_selected (GtkComboBox *widget, gpointer user_data);
 #endif
 
+// The internal widget layout of GtkFileChooserDialog is not public API and
+// differs between GTK versions.  Search for the expander instead of walking
+// a fixed chain of child indexes, which can hand a non-container widget to
+// gtk_container_get_children() and produce Gtk-CRITICAL warnings.
+static GtkWidget *find_file_chooser_expander(GtkWidget *widget)
+{
+	if(!widget)
+		return NULL;
+	if(GTK_IS_EXPANDER(widget))
+		return widget;
+	if(!GTK_IS_CONTAINER(widget))
+		return NULL;
+
+	GList *children = gtk_container_get_children(GTK_CONTAINER(widget));
+	GtkWidget *found = NULL;
+	for(GList *item = children; item && !found; item = item->next)
+		found = find_file_chooser_expander((GtkWidget *)item->data);
+	g_list_free(children);
+	return found;
+}
+
 FileDialog::FileDialog(bool bOpen, bool bOnlyFolders, bool bExpand, const char *szTitle, void *pParent)
 {
 	m_pFileWidget = NULL;
@@ -143,24 +164,11 @@ FileDialog::FileDialog(bool bOpen, bool bOnlyFolders, bool bExpand, const char *
 
 		if(bExpand)
 		{
-			//expand dialog to full size
-			GList *children = gtk_container_get_children(GTK_CONTAINER(m_pDialog));
-			GList *children1 = gtk_container_get_children(GTK_CONTAINER(g_list_nth_data (children, 0))); //children of vbox
-			GList *children2 = gtk_container_get_children(GTK_CONTAINER(g_list_nth_data (children1, 0)));//children of file chooser widget
-			GList *children3 = gtk_container_get_children(GTK_CONTAINER(g_list_nth_data (children2, 0)));//children of 
-			GList *children4 = gtk_container_get_children(GTK_CONTAINER(g_list_nth_data (children3, 0)));//children of 
-			GList *children5 = gtk_container_get_children(GTK_CONTAINER(g_list_nth_data (children4, 1)));//children of table widget
-
-			GtkWidget *expander = (GtkWidget *)g_list_nth_data (children5, 0);
-			ASSERT(GTK_IS_EXPANDER(expander));
-			gtk_expander_set_expanded(GTK_EXPANDER(expander), true);
-			
-			g_list_free(children5);
-			g_list_free(children4);	
-			g_list_free(children3);
-			g_list_free(children2);
-			g_list_free(children1);
-			g_list_free(children);
+			// Expand the folder browser when this GTK version has one.
+			// If the layout has no expander, leave the dialog as GTK made it.
+			GtkWidget *expander = find_file_chooser_expander(m_pDialog);
+			if(expander)
+				gtk_expander_set_expanded(GTK_EXPANDER(expander), true);
 		}
 	}
 

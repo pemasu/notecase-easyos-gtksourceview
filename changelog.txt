@@ -256,3 +256,16 @@ will not link/run where only libxml2.so.2 exists).
 - No more "Widget not found: margin1/margin2" warnings when the
   grey text view option is off.
 - Startup line is now "system-zlib build 2026-12-28a".
+
+2026-12-29
+----------
+- File dialog expander fix. The export file chooser walked
+  GtkFileChooserDialog's internal widget tree with fixed child
+  indexes to find the folder-browser expander; with the current
+  GTK the chain could land on a non-container widget and print
+  Gtk-CRITICAL warnings (gtk_container_foreach /
+  gtk_expander_set_expanded) on PDF export. The expander is now
+  searched recursively through containers only, and the dialog
+  is left as GTK made it when there is no expander. Verified on
+  EasyOS: PDF export of filebox.sh produced 73 pages quickly
+  with no Gtk-CRITICAL warnings.
